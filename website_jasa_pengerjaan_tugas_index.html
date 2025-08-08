@@ -1,0 +1,273 @@
+<!--
+  File: index.html
+  Website landing page sederhana untuk "Jasa Pengerjaan Tugas"
+  Cara pakai: ganti NOMOR_WA di baris JS dengan nomor WhatsApp (format internasional tanpa +, contoh: 6281234567890)
+  Simpan file ini sebagai index.html dan deploy ke GitHub Pages/Netlify atau buka langsung di browser.
+-->
+
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Jasa Pengerjaan Tugas — Selesai Cepat & Terpercaya</title>
+  <meta name="description" content="Jasa pengerjaan tugas, makalah, desain, pemrograman. Garansi revisi, harga terjangkau." />
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=" />
+  <style>
+    :root{--primary:#0066cc;--accent:#ffb703;--bg:#f7fbff;--card:#ffffff;--muted:#6b7280}
+    *{box-sizing:border-box}
+    body{font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;line-height:1.45;margin:0;background:var(--bg);color:#0b1220}
+    .container{max-width:980px;margin:0 auto;padding:28px}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--primary),#004a9f);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    nav a{margin-left:16px;color:var(--muted);text-decoration:none;font-weight:600}
+    .hero{display:grid;grid-template-columns:1fr;gap:18px;align-items:center;margin-bottom:24px}
+    .hero-card{background:linear-gradient(180deg,rgba(255,255,255,0.75),rgba(255,255,255,0.9));padding:22px;border-radius:14px;box-shadow:0 6px 18px rgba(10,20,40,0.06)}
+    h1{margin:0;font-size:28px}
+    p.lead{color:var(--muted);margin:10px 0 16px}
+    .cta{display:flex;gap:12px}
+    .btn{padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:700}
+    .btn-primary{background:var(--primary);color:white}
+    .btn-ghost{background:transparent;border:1px solid rgba(11,18,32,0.06)}
+
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:18px}
+    .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(10,20,40,0.03)}
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .service{padding:12px;border-radius:10px;background:linear-gradient(180deg,#ffffff,#fbfdff);text-align:center}
+    .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .price{padding:14px;border-radius:10px;background:#fff;text-align:center}
+    .muted{color:var(--muted)}
+
+    footer{margin-top:28px;padding:22px;border-top:1px solid rgba(11,18,32,0.04);display:flex;justify-content:space-between;align-items:center}
+
+    /* responsiveness */
+    @media (max-width:900px){.grid{grid-template-columns:1fr}.services{grid-template-columns:repeat(2,1fr)}.price-grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:560px){.hero{grid-template-columns:1fr}.services{grid-template-columns:1fr}.price-grid{grid-template-columns:1fr}header{flex-direction:column;align-items:flex-start}nav{margin-top:12px}}
+
+    /* form */
+    form label{display:block;font-weight:600;margin:8px 0 6px}
+    input,select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e6edf5;background:white}
+    textarea{min-height:96px}
+    .small{font-size:13px;color:var(--muted)}
+
+    /* testimonial */
+    .testi{display:flex;gap:12px;align-items:center}
+    .avatar{width:48px;height:48px;border-radius:50%;background:#e6f0ff;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--primary)}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">JT</div>
+        <div>
+          <div style="font-weight:800">JasaTugas</div>
+          <div class="small">Selesai cepat — Harga bersahabat</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#services">Layanan</a>
+        <a href="#harga">Harga</a>
+        <a href="#testimoni">Testimoni</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-card">
+        <h1>Butuh bantuan ngerjain tugas? Kami bantu cepat & rapi.</h1>
+        <p class="lead">Jasa pengerjaan tugas kuliah & sekolah: makalah, tugas coding, presentasi, desain poster, dan lain-lain. Garansi revisi sampai sesuai.</p>
+        <div class="cta">
+          <button class="btn btn-primary" id="orderBtn">Pesan Sekarang via WhatsApp</button>
+          <button class="btn btn-ghost" id="cekHargaBtn">Lihat Paket & Harga</button>
+        </div>
+        <div style="margin-top:12px" class="small">Pembayaran via transfer / dompet digital. Diskon untuk mahasiswa baru.</div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0">Ringkasan</h3>
+        <div class="grid">
+          <div>
+            <strong>Waktu Selesai</strong>
+            <div class="muted">Mulai 1-3 hari kerja (tergantung jenis tugas)</div>
+          </div>
+          <div>
+            <strong>Revisi</strong>
+            <div class="muted">Termasuk 2x revisi gratis</div>
+          </div>
+        </div>
+        <hr />
+        <h4 style="margin-bottom:6px">Langkah pesan</h4>
+        <ol class="small">
+          <li>Pilih layanan & paket</li>
+          <li>Isi form singkat / kirim file via WhatsApp</li>
+          <li>Konfirmasi pembayaran</li>
+          <li>Terima hasil & minta revisi bila perlu</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="services" style="margin-bottom:18px">
+      <h3>Layanan Kami</h3>
+      <div class="services">
+        <div class="service">
+          <strong>Makalah & Esai</strong>
+          <div class="muted">Riset, penulisan, sitasi</div>
+        </div>
+        <div class="service">
+          <strong>Tugas Pemrograman</strong>
+          <div class="muted">Python, Java, C, Web</div>
+        </div>
+        <div class="service">
+          <strong>Desain & Presentasi</strong>
+          <div class="muted">Poster, PPT, infografis</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="harga" style="margin-bottom:18px">
+      <h3>Paket & Harga (contoh)</h3>
+      <div class="price-grid">
+        <div class="price">
+          <h4>Dasar</h4>
+          <div class="muted">Cocok untuk tugas ringan</div>
+          <div style="font-weight:800;margin:8px 0">Rp50.000</div>
+          <div class="small">1 hari | 1 revisi</div>
+        </div>
+        <div class="price">
+          <h4>Standar</h4>
+          <div class="muted">Untuk tugas berskala menengah</div>
+          <div style="font-weight:800;margin:8px 0">Rp120.000</div>
+          <div class="small">2 hari | 2 revisi</div>
+        </div>
+        <div class="price">
+          <h4>Pro</h4>
+          <div class="muted">Proyek besar atau deadline ketat</div>
+          <div style="font-weight:800;margin:8px 0">Mulai Rp300.000</div>
+          <div class="small">Negosiasi | Fast-track</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimoni" style="margin-bottom:18px">
+      <h3>Testimoni</h3>
+      <div class="card">
+        <div class="testi">
+          <div class="avatar">AR</div>
+          <div>
+            <strong>Arif R.</strong>
+            <div class="small muted">"Hasilnya rapih dan sesuai instruksi. Recommended."</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontak" style="margin-bottom:18px">
+      <h3>Pesan Sekarang</h3>
+      <div class="grid">
+        <div class="card">
+          <form id="orderForm">
+            <label for="nama">Nama</label>
+            <input id="nama" name="nama" required placeholder="Nama kamu" />
+
+            <label for="jenis">Jenis tugas</label>
+            <select id="jenis" name="jenis">
+              <option>Makalah / Esai</option>
+              <option>Tugas Pemrograman</option>
+              <option>Presentasi / PPT</option>
+              <option>Desain Poster</option>
+              <option>Lainnya</option>
+            </select>
+
+            <label for="deadline">Deadline (tanggal)</label>
+            <input id="deadline" name="deadline" type="date" required />
+
+            <label for="budget">Budget (opsional)</label>
+            <input id="budget" name="budget" placeholder="contoh: Rp150.000" />
+
+            <label for="detail">Detail tugas / catatan</label>
+            <textarea id="detail" name="detail" placeholder="Jelaskan singkat tugas, lampirkan file via WhatsApp setelah menghubungi" required></textarea>
+
+            <div style="margin-top:12px;display:flex;gap:8px">
+              <button class="btn btn-primary" type="submit">Kirim via WhatsApp</button>
+              <button class="btn btn-ghost" type="button" id="clearBtn">Kosongkan</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h4>Atau hubungi langsung</h4>
+          <div class="small">Klik tombol "Pesan Sekarang" untuk kirim pesan ke WhatsApp.</div>
+          <div style="margin-top:12px">
+            <strong>Jam kerja</strong>
+            <div class="small">Senin - Sabtu, 09:00 - 20:00</div>
+          </div>
+
+          <hr style="margin:12px 0" />
+          <div>
+            <strong>Keamanan & Privasi</strong>
+            <div class="small muted">Data yang dikirim hanya dipakai untuk proses pesanan dan tidak akan dibagikan ke pihak ketiga.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        &copy; <span id="year"></span> JasaTugas — Semua hak dilindungi
+      </div>
+      <div class="small muted">Didukung oleh solusi gratis (GitHub Pages / Netlify)</div>
+    </footer>
+  </div>
+
+  <script>
+    // Ganti NOMOR_WA dengan nomor WhatsApp-mu (format internasional tanpa +). Contoh: 6281234567890
+    const NOMOR_WA = '6281234567890';
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Tombol pemesanan cepat
+    document.getElementById('orderBtn').addEventListener('click', ()=>{
+      const teks = encodeURIComponent('Halo, saya ingin pesan jasa pengerjaan tugas. Tolong bantu informasikan paket & langkah selanjutnya.');
+      window.open(`https://wa.me/${NOMOR_WA}?text=${teks}`, '_blank');
+    });
+
+    document.getElementById('cekHargaBtn').addEventListener('click', ()=>{
+      document.querySelector('#harga').scrollIntoView({behavior:'smooth'});
+    });
+
+    // Form: kirim data ke WhatsApp dengan format rapi
+    const form = document.getElementById('orderForm');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const nama = document.getElementById('nama').value.trim();
+      const jenis = document.getElementById('jenis').value;
+      const deadline = document.getElementById('deadline').value;
+      const budget = document.getElementById('budget').value.trim();
+      const detail = document.getElementById('detail').value.trim();
+
+      if(!nama || !deadline || !detail){
+        alert('Mohon isi Nama, Deadline, dan Detail tugas.');
+        return;
+      }
+
+      let pesan = `Halo, saya ingin memesan jasa pengerjaan tugas.%0A%0A`;
+      pesan += `Nama: ${encodeURIComponent(nama)}%0A`;
+      pesan += `Jenis tugas: ${encodeURIComponent(jenis)}%0A`;
+      pesan += `Deadline: ${encodeURIComponent(deadline)}%0A`;
+      if(budget) pesan += `Budget: ${encodeURIComponent(budget)}%0A`;
+      pesan += `%0ADetail:%0A${encodeURIComponent(detail)}%0A%0A`;
+      pesan += `Mohon konfirmasi estimasi harga & waktu. Terima kasih.`;
+
+      const url = `https://wa.me/${NOMOR_WA}?text=${pesan}`;
+      window.open(url, '_blank');
+    });
+
+    document.getElementById('clearBtn').addEventListener('click', ()=>{
+      form.reset();
+    });
+  </script>
+</body>
+</html>
